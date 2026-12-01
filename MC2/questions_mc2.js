@@ -1,32 +1,20 @@
 /* ==========================================
    questions_mc2.js
-   MIDTERM CONTROL 2 • FULL MACRO QUESTION BANK & STUDENT ROSTER
-   AlmaU SDTE 2026 • Principles of Economics
-   21 Students • 6 Personalized Questions per Student
+   MIDTERM CONTROL 2 • MACRO QUESTION BANK & STUDENT ROSTER
+   AlmaU SDTE 2026 • Economics (Software Engineering)
+   9 Students • 6 Strictly Non-Overlapping Questions per Student (54 unique out of 60)
    ========================================== */
 
 const STUDENTS_LIST = [
-    { "en": "Abdikhai Saltanat Zhalgaskyzy", "ru": "Абдихай Салтанат Жалғасқызы" },
-    { "en": "Abdrakhmanov Babur Khamza uly", "ru": "Абдрахманов Бабур Хамза улы" },
-    { "en": "Adilkhan Nadiya Berikkyzy", "ru": "Адильхан Надия Берікқызы" },
-    { "en": "Hebatallah Aldada", "ru": "Альдада Хебаталла" },
-    { "en": "Bakhytov Alimzhan Bakhytkaliuly", "ru": "Бахытов Алимжан Бахыткалиулы" },
-    { "en": "Belachew Nigus Damte", "ru": "Белачев Нигус Дамте" },
-    { "en": "Dzhumagul Amirlan Magauiyauly", "ru": "Джұмағұл Әмірлан Мағауияұлы" },
-    { "en": "Zhumazhan Osman Darmenuly", "ru": "Жұмажан Осман Дарменұлы" },
-    { "en": "Zamotina Darya Astemirovna", "ru": "Замотина Дарья Астемировна" },
-    { "en": "Kabdrakhmanova Azhar Niyazovna", "ru": "Кабдрахманова Ажар Ниязовна" },
-    { "en": "Kim Esfir Sevastyanovna", "ru": "Ким Есфирь Севастьяновна" },
-    { "en": "Kozhakhmetova Malika Azamatovna", "ru": "Кожахметова Малика Азаматовна" },
-    { "en": "Koshkinbay Aiaru Armankyzy", "ru": "Көшкінбай Айару Арманқызы" },
-    { "en": "Serikkaliyeva Yenlik Dumankyzy", "ru": "Сериккалиева Еңлік Думанқызы" },
-    { "en": "Stepanchenko Saveliy Dmitriyevich", "ru": "Степанченко Савелий Дмитриевич" },
-    { "en": "Suleimenova Aidana Nurlanovna", "ru": "Сулейменова Айдана Нурлановна" },
-    { "en": "Tolstova Evelina Yevgenyevna", "ru": "Толстова Эвелина Евгеньевна" },
-    { "en": "Khirana Kasita Putri", "ru": "Хирана Касита Путри" },
-    { "en": "Khussainova Adiya Galimovna", "ru": "Хусаинова Адия Галимовна" },
-    { "en": "Shabanov Anvarbek", "ru": "Шабанов Анварбек" },
-    { "en": "Yugay Kseniya Albertovna", "ru": "Югай Ксения Альбертовна" }
+    { "en": "Azimi Shaziya", "ru": "Азими Шазия" },
+    { "en": "Berikbay Nuray Nurgaliykyzy", "ru": "Берікбай Нұрай Нұрғалиқызы" },
+    { "en": "Kaldybay Aliyanur Galymkyzy", "ru": "Қалдыбай Алиянұр Ғалымқызы" },
+    { "en": "Koshan Nuray Nurlankyzy", "ru": "Қошан Нұрай Нұрланқызы" },
+    { "en": "Marlen Baktiyar", "ru": "Марлен Бақтияр" },
+    { "en": "Murat Amir Olzhasuly", "ru": "Мұрат Әмір Олжасұлы" },
+    { "en": "Nurkhaidarov Beksultan Aidarovich", "ru": "Нурхайдаров Бексултан Айдарович" },
+    { "en": "Tolegenkyzy Aigerim", "ru": "Төлегенқызы Айгерім" },
+    { "en": "Khamitbek Azhar Ganikyzy", "ru": "Хамитбек Ажар Ғаниқызы" }
 ];
 
 const MC2_THEORY_POOL = [
@@ -1169,557 +1157,54 @@ const MC2_THEORY_POOL = [
             "Денежная масса автоматически сокращается вдвое"
         ],
         "ans": 0
-    },
-    {
-        "q_en": "In the long run, the demand for money is most dependent upon:",
-        "q_ru": "В долгосрочном периоде спрос на деньги в наибольшей степени зависит от:",
-        "opts_en": [
-            "The overall level of prices",
-            "The short-term nominal interest rate",
-            "The number of bank branches",
-            "The availability of credit cards",
-            "Government tariff policy"
-        ],
-        "opts_ru": [
-            "Общего уровня цен в экономике",
-            "Краткосрочной номинальной процентной ставки",
-            "Количества банковских отделений",
-            "Доступности кредитных карт",
-            "Таможенно-тарифной политики государства"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "The classical Quantity Theory of Money concludes that a sustained increase in the money supply causes:",
-        "q_ru": "Классическая количественная теория денег утверждает, что устойчивый рост денежной массы вызывает:",
-        "opts_en": [
-            "A proportional increase in the price level",
-            "A proportional increase in real output",
-            "A proportional decrease in velocity",
-            "A proportional increase in velocity",
-            "A proportional decrease in the price level"
-        ],
-        "opts_ru": [
-            "Пропорциональный рост уровня цен",
-            "Пропорциональный рост реального выпуска",
-            "Пропорциональное снижение скорости обращения денег",
-            "Пропорциональный рост скорости обращения денег",
-            "Пропорциональное снижение уровня цен"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Which of the following is an example of a real variable?",
-        "q_ru": "Что из перечисленного является примером реальной (а не номинальной) переменной?",
-        "opts_en": [
-            "The hourly wage rate measured in euros",
-            "The market price of corn in tenge",
-            "The nominal interest rate on a bank loan",
-            "The ratio of the wage rate to the price of goods (real wage)",
-            "Nominal GDP measured in current dollars"
-        ],
-        "opts_ru": [
-            "Часовая ставка заработной платы, измеренная в евро",
-            "Рыночная цена кукурузы в тенге",
-            "Номинальная процентная ставка по банковскому кредиту",
-            "Отношение заработной платы к цене товаров (реальная зарплата)",
-            "Номинальный ВВП в текущих долларах"
-        ],
-        "ans": 3
-    },
-    {
-        "q_en": "According to the principle of monetary neutrality, in the long run:",
-        "q_ru": "Согласно принципу нейтральности денег, в долгосрочном периоде:",
-        "opts_en": [
-            "An increase in the money supply has no effect on any variable",
-            "A change in the money supply affects only real variables such as real GDP",
-            "A change in the money supply reduces velocity proportionally",
-            "A change in the money supply affects only nominal variables such as prices and nominal wages",
-            "The money supply cannot be altered by the Central Bank"
-        ],
-        "opts_ru": [
-            "Увеличение денежной массы не влияет ни на какие показатели",
-            "Изменение денежной массы влияет только на реальные переменные (реальный ВВП)",
-            "Изменение денежной массы пропорционально снижает скорость обращения",
-            "Изменение денежной массы влияет только на номинальные переменные (цены и номинальные зарплаты)",
-            "Денежная масса не может регулироваться Центральным банком"
-        ],
-        "ans": 3
-    },
-    {
-        "q_en": "According to the quantity equation (assuming constant velocity), if the money supply grows by 5% and real output grows by 2%, prices should rise by approximately:",
-        "q_ru": "Согласно уравнению обмена (при постоянной скорости обращения), если денежная масса растет на 5%, а реальный ВВП — на 2%, то цены вырастут примерно на:",
-        "opts_en": [
-            "5 percent",
-            "7 percent",
-            "3 percent",
-            "10 percent",
-            "2 percent"
-        ],
-        "opts_ru": [
-            "5 процентов",
-            "7 процентов",
-            "3 процента",
-            "10 процентов",
-            "2 процента"
-        ],
-        "ans": 2
-    },
-    {
-        "q_en": "The velocity of money refers to:",
-        "q_ru": "Скорость обращения денег (velocity of money) — это:",
-        "opts_en": [
-            "The speed at which new banknotes are printed",
-            "The rate at which inflation accelerates",
-            "The rate at which money loses its purchasing power",
-            "The rate at which money changes hands in transactions",
-            "The time required to clear an international wire transfer"
-        ],
-        "opts_ru": [
-            "Скорость печати новых банкнот монетным двором",
-            "Темп ускорения инфляции",
-            "Скорость потери деньгами покупательной способности",
-            "Частота, с которой денежная единица переходит из рук в руки в сделках",
-            "Время проведения международного банковского перевода"
-        ],
-        "ans": 3
-    },
-    {
-        "q_en": "Governments typically resort to an 'inflation tax' (printing money to finance deficits) when:",
-        "q_ru": "Правительства обычно прибегают к «инфляционному налогу» (эмиссии денег для покрытия дефицита), когда:",
-        "opts_en": [
-            "The government has a large budget surplus",
-            "Government spending is high, tax collection is inadequate, and borrowing is difficult",
-            "An inflation tax is the most progressive and equitable tax",
-            "Inflation has already dropped below zero",
-            "Commercial banks refuse to hold excess reserves"
-        ],
-        "opts_ru": [
-            "В стране наблюдается крупный профицит госбюджета",
-            "Госрасходы высоки, налоговых сборов не хватает, а заимствования затруднены",
-            "Инфляционный налог является самым прогрессивным и справедливым",
-            "Инфляция опустилась ниже нуля",
-            "Коммерческие банки отказываются держать избыточные резервы"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "If the price of apples rises sharply and consumers buy fewer apples and more oranges instead, a fixed-basket CPI will overstate inflation due to:",
-        "q_ru": "Если цена на яблоки резко растет, и потребители покупают меньше яблок и больше апельсинов, индекс CPI с фиксированной корзиной завышает инфляцию из-за:",
-        "opts_en": [
-            "Base-year bias",
-            "Substitution bias",
-            "Unmeasured quality change",
-            "Introduction of new goods",
-            "Sample rounding error"
-        ],
-        "opts_ru": [
-            "Искажения базового года",
-            "Эффекта замещения (substitution bias)",
-            "Неучтенного изменения качества",
-            "Появления новых товаров",
-            "Ошибки округления выборки"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "An 'inflation tax' is effectively a tax levied on:",
-        "q_ru": "«Инфляционный налог» по своей экономической сути является налогом на:",
-        "opts_en": [
-            "People who hold cash and non-interest-bearing money",
-            "Corporate capital gains only",
-            "People who hold inflation-indexed government bonds",
-            "Exporters of agricultural commodities",
-            "Governments with balanced budgets"
-        ],
-        "opts_ru": [
-            "Людей, хранящих наличные деньги и беспроцентные денежные остатки",
-            "Исключительно прирост капитала корпораций",
-            "Держателей индексируемых государственных облигаций",
-            "Экспортеров сельскохозяйственной продукции",
-            "Правительства со сбалансированным бюджетом"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Suppose the nominal interest rate is 7% while the money supply grows at 5% per year. If the Central Bank raises money growth from 5% to 9%, the Fisher effect predicts that in the long run the nominal interest rate will become:",
-        "q_ru": "Допустим, номинальная ставка равна 7%, а денежная масса растет на 5% в год. Если ЦБ ускорит рост денежной массы с 5% до 9%, по эффекту Фишера в долгосрочном периоде номинальная ставка составит:",
-        "opts_en": [
-            "9 percent",
-            "11 percent",
-            "4 percent",
-            "16 percent",
-            "12 percent"
-        ],
-        "opts_ru": [
-            "9 процентов",
-            "11 процентов",
-            "4 процента",
-            "16 процентов",
-            "12 процентов"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "If actual inflation turns out to be significantly higher than people had expected when signing a loan contract, then:",
-        "q_ru": "Если фактическая инфляция оказалась значительно выше ожидаемой при заключении кредитного договора, то:",
-        "opts_en": [
-            "No redistribution of wealth occurs",
-            "Wealth is redistributed from borrowers to lenders",
-            "The ex-post real interest rate remains unaffected",
-            "Wealth is redistributed from lenders to borrowers",
-            "Both lenders and borrowers gain real purchasing power"
-        ],
-        "opts_ru": [
-            "Перераспределения богатства не происходит",
-            "Богатство перераспределяется от заемщиков к кредиторам",
-            "Фактическая реальная ставка процента не меняется",
-            "Богатство перераспределяется от кредиторов к заемщикам",
-            "И кредиторы, и заемщики выигрывают в покупательной способности"
-        ],
-        "ans": 3
-    },
-    {
-        "q_en": "Which of the following costs of inflation occurs ONLY when inflation is variable and unpredictable (and NOT when inflation is steady and anticipated)?",
-        "q_ru": "Какие издержки инфляции возникают ТОЛЬКО при изменчивой и непредсказуемой инфляции (и отсутствуют при стабильной и ожидаемой)?",
-        "opts_en": [
-            "Inflation-induced tax distortions",
-            "Arbitrary redistributions of wealth between debtors and creditors",
-            "Shoeleather costs",
-            "Menu costs",
-            "Inconvenience of recalculating prices"
-        ],
-        "opts_ru": [
-            "Налоговые искажения, вызванные инфляцией",
-            "Произвольное перераспределение богатства между должниками и кредиторами",
-            "Издержки «стоптанных башмаков»",
-            "Издержки «меню»",
-            "Неудобства, связанные с пересчетом цен"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "Because of high inflation, a restaurant must print and distribute new menus with updated prices every week. This is an example of:",
-        "q_ru": "Из-за высокой инфляции ресторан вынужден каждую неделю печатать и распространять новые меню с обновленными ценами. Это пример:",
-        "opts_en": [
-            "Shoeleather costs",
-            "Costs due to confusion and inconvenience",
-            "Arbitrary redistribution of wealth",
-            "Inflation-induced tax distortion",
-            "Menu costs"
-        ],
-        "opts_ru": [
-            "Издержек «стоптанных башмаков»",
-            "Издержек путаницы и неудобств",
-            "Произвольного перераспределения богатства",
-            "Инфляционных налоговых искажений",
-            "Издержек «меню» (menu costs)"
-        ],
-        "ans": 4
-    },
-    {
-        "q_en": "Because of high inflation, people visit the bank every morning to withdraw small amounts of cash so they hold less currency. This is an example of:",
-        "q_ru": "Из-за высокой инфляции люди ходят в банк каждое утро, чтобы снимать деньги мелкими порциями и не держать наличность. Это пример:",
-        "opts_en": [
-            "Relative-price variability",
-            "Menu costs",
-            "Shoeleather costs",
-            "Tax distortion costs",
-            "Fiscal drag"
-        ],
-        "opts_ru": [
-            "Искажения относительных цен",
-            "Издержек «меню»",
-            "Издержек «стоптанных башмаков» (shoeleather costs)",
-            "Издержек налоговых искажений",
-            "Фискального тормоза"
-        ],
-        "ans": 2
-    },
-    {
-        "q_en": "If the real interest rate is 4%, the inflation rate is 6%, and the tax rate on nominal interest income is 25%, what is the after-tax real interest rate?",
-        "q_ru": "Если реальная ставка процента равна 4%, инфляция — 6%, а налог на номинальный процентный доход — 25%, чему равна реальная ставка после уплаты налога?",
-        "opts_en": [
-            "5.0 percent",
-            "1.5 percent",
-            "1.0 percent",
-            "3.0 percent",
-            "4.0 percent"
-        ],
-        "opts_ru": [
-            "5.0 процентов",
-            "1.5 процента",
-            "1.0 процент",
-            "3.0 процента",
-            "4.0 процента"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "Which of the following is NOT one of the three standard functions of money?",
-        "q_ru": "Что из перечисленного НЕ относится к трем классическим функциям денег?",
-        "opts_en": [
-            "Guaranteed hedge against hyperinflation",
-            "Medium of exchange",
-            "Unit of account",
-            "Store of value",
-            "Standard of deferred payment"
-        ],
-        "opts_ru": [
-            "Гарантированная защита от гиперинфляции",
-            "Средство обращения (обмена)",
-            "Мера стоимости (расчетная единица)",
-            "Средство сбережения (накопления)",
-            "Средство платежа"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "An example of fiat money is:",
-        "q_ru": "Примером фиатных (декретных) денег являются:",
-        "opts_en": [
-            "Paper banknotes (such as euros, dollars, or tenge)",
-            "Gold bullion",
-            "Pure silver coins",
-            "Cigarettes used as currency in prisons",
-            "Copper ingots"
-        ],
-        "opts_ru": [
-            "Бумажные банкноты (например, евро, доллары или тенге)",
-            "Золотые слитки",
-            "Монеты из чистого серебра",
-            "Сигареты, используемые как валюта в закрытых учреждениях",
-            "Медные слитки"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Commodity money is defined as money that:",
-        "q_ru": "Товарные деньги определяются как деньги, которые:",
-        "opts_en": [
-            "Takes the form of a commodity with intrinsic value (such as gold)",
-            "Has zero intrinsic value",
-            "Is issued exclusively by digital central banks",
-            "Cannot be used as a medium of exchange",
-            "Exists only as electronic ledger entries"
-        ],
-        "opts_ru": [
-            "Имеют форму товара, обладающего внутренней стоимостью (например, золото)",
-            "Не имеют никакой внутренней стоимости",
-            "Выпускаются исключительно в цифровой форме",
-            "Не могут использоваться как средство обращения",
-            "Существуют только в виде электронных записей"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Which of the following statements about interest rates is correct?",
-        "q_ru": "Какое из следующих утверждений о процентных ставках является верным?",
-        "opts_en": [
-            "The real interest rate equals the nominal interest rate minus the inflation rate",
-            "The nominal interest rate equals the inflation rate minus the real interest rate",
-            "The real interest rate equals the sum of nominal rate and inflation",
-            "The nominal interest rate equals the real rate minus inflation",
-            "Real and nominal interest rates are always identical"
-        ],
-        "opts_ru": [
-            "Реальная процентная ставка равна номинальной ставке минус темп инфляции",
-            "Номинальная ставка равна темпу инфляции минус реальная ставка",
-            "Реальная ставка равна сумме номинальной ставки и инфляции",
-            "Номинальная ставка равна реальной ставке минус инфляция",
-            "Реальная и номинальная процентные ставки всегда совпадают"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "If inflation is 8 percent and the real interest rate is 3 percent, then the nominal interest rate must be:",
-        "q_ru": "Если инфляция составляет 8%, а реальная процентная ставка равна 3%, то номинальная ставка должна составлять:",
-        "opts_en": [
-            "3/8 percent",
-            "5 percent",
-            "11 percent",
-            "24 percent",
-            "-5 percent"
-        ],
-        "opts_ru": [
-            "3/8 процента",
-            "5 процентов",
-            "11 процентов",
-            "24 процента",
-            "-5 процентов"
-        ],
-        "ans": 2
-    },
-    {
-        "q_en": "Under which of the following conditions would you most prefer to be a LENDER?",
-        "q_ru": "При каких из перечисленных условий вам выгоднее всего выступать в роли КРЕДИТОРА?",
-        "opts_en": [
-            "Nominal interest rate = 15%, inflation rate = 14%",
-            "Nominal interest rate = 20%, inflation rate = 25%",
-            "Nominal interest rate = 12%, inflation rate = 9%",
-            "Nominal interest rate = 5%, inflation rate = 1%",
-            "Nominal interest rate = 8%, inflation rate = 8%"
-        ],
-        "opts_ru": [
-            "Номинальная ставка = 15%, инфляция = 14%",
-            "Номинальная ставка = 20%, инфляция = 25%",
-            "Номинальная ставка = 12%, инфляция = 9%",
-            "Номинальная ставка = 5%, инфляция = 1%",
-            "Номинальная ставка = 8%, инфляция = 8%"
-        ],
-        "ans": 3
-    },
-    {
-        "q_en": "Under which of the following conditions would you most prefer to be a BORROWER?",
-        "q_ru": "При каких из перечисленных условий вам выгоднее всего выступать в роли ЗАЕМЩИКА?",
-        "opts_en": [
-            "Nominal interest rate = 12%, inflation rate = 9%",
-            "Nominal interest rate = 20%, inflation rate = 25%",
-            "Nominal interest rate = 5%, inflation rate = 1%",
-            "Nominal interest rate = 15%, inflation rate = 14%",
-            "Nominal interest rate = 10%, inflation rate = 6%"
-        ],
-        "opts_ru": [
-            "Номинальная ставка = 12%, инфляция = 9%",
-            "Номинальная ставка = 20%, инфляция = 25%",
-            "Номинальная ставка = 5%, инфляция = 1%",
-            "Номинальная ставка = 15%, инфляция = 14%",
-            "Номинальная ставка = 10%, инфляция = 6%"
-        ],
-        "ans": 1
-    },
-    {
-        "q_en": "Each of the following is a major reason why international trade has expanded in recent decades EXCEPT:",
-        "q_ru": "Все перечисленное является важной причиной расширения международной торговли в последние десятилетия, КРОМЕ:",
-        "opts_en": [
-            "New maritime fuel regulations increasing shipping costs",
-            "Containerization and larger cargo ships reducing transport costs",
-            "Improvements in global telecommunications and the internet",
-            "Trade liberalization through GATT and the World Trade Organization (WTO)",
-            "Technological advances enabling global supply chains"
-        ],
-        "opts_ru": [
-            "Новых экологических требований к судовому топливу, удорожающих перевозки",
-            "Контейнеризации и крупных судов, снизивших транспортные издержки",
-            "Развития глобальных телекоммуникаций и интернета",
-            "Либерализации торговли в рамках ГАТТ и ВТО",
-            "Технологического прогресса, позволившего создавать глобальные цепочки поставок"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "When an initial increase in government purchases raises household incomes, leading those households to spend part of that extra income on consumer goods, this illustrates:",
-        "q_ru": "Когда первоначальный рост госзакупок увеличивает доходы граждан, а они тратят часть этого дополнительного дохода на потребительские товары, это иллюстрирует:",
-        "opts_en": [
-            "The multiplier effect",
-            "Supply-side tax cuts",
-            "Automatic stabilizers",
-            "The crowding-out effect",
-            "The Fisher effect"
-        ],
-        "opts_ru": [
-            "Эффект мультипликатора",
-            "Налоговое стимулирование предложения",
-            "Автоматические стабилизаторы",
-            "Эффект вытеснения (crowding-out)",
-            "Эффект Фишера"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Which of the following statements is always true for a country experiencing a trade deficit?",
-        "q_ru": "Какое утверждение всегда верно для страны, имеющей дефицит торгового баланса?",
-        "opts_en": [
-            "Net exports (NX) are negative",
-            "Net capital outflow must be positive",
-            "Exports exceed imports",
-            "Net exports (NX) are positive",
-            "The government budget must be in surplus"
-        ],
-        "opts_ru": [
-            "Чистый экспорт (NX) является отрицательным",
-            "Чистый отток капитала должен быть положительным",
-            "Экспорт превышает импорт",
-            "Чистый экспорт (NX) является положительным",
-            "Государственный бюджет должен быть профицитным"
-        ],
-        "ans": 0
-    },
-    {
-        "q_en": "Which of the following events would generate demand-pull inflation?",
-        "q_ru": "Какое из следующих событий вызовет инфляцию спроса (demand-pull inflation)?",
-        "opts_en": [
-            "A sharp increase in the price of labor",
-            "A sudden spike in crude oil prices",
-            "A surge in household consumption and business investment",
-            "A major cut in government purchases",
-            "A contraction in the money supply"
-        ],
-        "opts_ru": [
-            "Резкий рост стоимости рабочей силы",
-            "Внезапный скачок цен на сырую нефть",
-            "Бум потребительских расходов домохозяйств и инвестиций бизнеса",
-            "Существенное сокращение государственных закупок",
-            "Сжатие денежной массы"
-        ],
-        "ans": 2
-    },
-    {
-        "q_en": "If government purchases and transfer expenditures exceed government tax revenues in a given year, then:",
-        "q_ru": "Если государственные расходы превышают налоговые поступления в бюджет за год, то в экономике возникает:",
-        "opts_en": [
-            "There is a government budget deficit",
-            "Public saving is positive",
-            "There is a government budget surplus",
-            "The national debt automatically shrinks",
-            "Net exports must be zero"
-        ],
-        "opts_ru": [
-            "Дефицит государственного бюджета",
-            "Положительные государственные сбережения",
-            "Профицит государственного бюджета",
-            "Автоматическое сокращение госдолга",
-            "Нулевой чистый экспорт"
-        ],
-        "ans": 0
     }
 ];
 
 const t1SavedAnswers = {};
 
-// ДЕТЕРМИНИРОВАННЫЙ ГЕНЕРАТОР 6 УНИКАЛЬНЫХ ВОПРОСОВ ДЛЯ КАЖДОГО СТУДЕНТА
+// Серверная матрица выдачи вопросов (приходит только после ввода верного пароля!)
+let serverAssignedLayoutsMC2 = {};
+
+function setServerQuestionAssignmentMC2(studentIdx, layouts) {
+    serverAssignedLayoutsMC2[studentIdx] = layouts;
+}
+
+// 100% НЕПЕРЕСЕКАЮЩИЙСЯ ГЕНЕРАТОР ВОПРОСОВ + ПОЛНАЯ РАНДОМИЗАЦИЯ ПОЗИЦИЙ ОТВЕТОВ (A-E)
 function getStudentQuestionsMC2(studentIdx) {
-    const pseudoRandom = (seed) => {
-        let x = Math.sin(seed * 91.3458) * 47453.5453;
-        return x - Math.floor(x);
-    };
+    const letters = ["A", "B", "C", "D", "E"];
+    let layouts = serverAssignedLayoutsMC2[studentIdx];
 
-    const shuffleQuestionOptions = (qObj, seed, targetLetterIdx) => {
-        const letters = ["A", "B", "C", "D", "E"];
-        const origCorrectIdx = qObj.ans;
-
-        let wrongIndices = [0, 1, 2, 3, 4].filter(idx => idx !== origCorrectIdx);
-        for (let i = wrongIndices.length - 1; i > 0; i--) {
-            let j = Math.floor(pseudoRandom(seed + i * 19) * (i + 1));
-            [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
-        }
-
-        let finalIndices = [];
-        let wPtr = 0;
-        for (let pos = 0; pos < 5; pos++) {
-            if (pos === targetLetterIdx) {
-                finalIndices.push(origCorrectIdx);
-            } else {
-                finalIndices.push(wrongIndices[wPtr++]);
+    // Резервный алгоритм (строго без повторов между 9 студентами), если сервер не вернул раскладку
+    if (!Array.isArray(layouts) || layouts.length !== 6) {
+        const poolSize = MC2_THEORY_POOL.length; // 60
+        // Взаимно простой шаг 17 гарантирует отсутствие повторов у всех 9 студентов (9 * 6 = 54 < 60)
+        layouts = [];
+        for (let qNum = 0; qNum < 6; qNum++) {
+            const qIdx = ((studentIdx * 6 + qNum) * 17 + 11) % poolSize;
+            const perm = [0, 1, 2, 3, 4];
+            let s = (studentIdx + 1) * 7919 + qNum * 104729;
+            for (let i = perm.length - 1; i > 0; i--) {
+                s = (s * 1664525 + 1013904223) >>> 0;
+                const j = s % (i + 1);
+                [perm[i], perm[j]] = [perm[j], perm[i]];
             }
+            layouts.push({ qIdx, perm });
         }
+    }
 
-        let newOptsEn = [];
-        let newOptsRu = [];
-        finalIndices.forEach((origIdx, newIdx) => {
-            const letter = letters[newIdx];
-            newOptsEn.push(`${letter}) ${qObj.opts_en[origIdx]}`);
-            newOptsRu.push(`${letter}) ${qObj.opts_ru[origIdx]}`);
+    return layouts.map(({ qIdx, perm }) => {
+        const qObj = MC2_THEORY_POOL[qIdx];
+        const newOptsEn = [];
+        const newOptsRu = [];
+        let correctLetter = "A";
+
+        perm.forEach((origOptIdx, newPos) => {
+            const letter = letters[newPos];
+            newOptsEn.push(`${letter}) ${qObj.opts_en[origOptIdx]}`);
+            newOptsRu.push(`${letter}) ${qObj.opts_ru[origOptIdx]}`);
+            if (origOptIdx === qObj.ans) {
+                correctLetter = letter;
+            }
         });
 
         return {
@@ -1727,36 +1212,8 @@ function getStudentQuestionsMC2(studentIdx) {
             q_ru: qObj.q_ru,
             opts_en: newOptsEn,
             opts_ru: newOptsRu,
-            ans: letters[targetLetterIdx]
+            ans: correctLetter
         };
-    };
-
-    const count = 6;
-    let selectedIndices = [];
-    let usedSet = new Set();
-    let step = 0;
-
-    while (selectedIndices.length < count) {
-        let candidateIdx = Math.floor(pseudoRandom((studentIdx + 1) * 37 + step * 53) * MC2_THEORY_POOL.length);
-        if (!usedSet.has(candidateIdx)) {
-            usedSet.add(candidateIdx);
-            selectedIndices.push(candidateIdx);
-        }
-        step++;
-    }
-
-    let targetPositions = [0, 1, 2, 3, 4, Math.floor(pseudoRandom((studentIdx + 1) * 107) * 5)];
-    for (let i = targetPositions.length - 1; i > 0; i--) {
-        let j = Math.floor(pseudoRandom((studentIdx + 1) * 71 + i * 29) * (i + 1));
-        [targetPositions[i], targetPositions[j]] = [targetPositions[j], targetPositions[i]];
-    }
-
-    return selectedIndices.map((poolIdx, qNum) => {
-        return shuffleQuestionOptions(
-            MC2_THEORY_POOL[poolIdx],
-            (studentIdx + 1) * 1000 + poolIdx * 17 + qNum,
-            targetPositions[qNum]
-        );
     });
 }
 
@@ -1781,7 +1238,7 @@ function renderTask1MC2(studentIdx, lang) {
             const checked = savedMap[qName] === letter ? 'checked' : '';
             optionsHTML += `
                 <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition">
-                    <input type="radio" name="${qName}" value="${letter}" data-ans="${qObj.ans}" ${checked}
+                    <input type="radio" name="${qName}" value="${letter}" ${checked}
                            onchange="if(!t1SavedAnswers[${studentIdx}]) t1SavedAnswers[${studentIdx}]={}; t1SavedAnswers[${studentIdx}]['${qName}']=this.value"
                            class="mt-0.5 accent-cyan-400">
                     <span class="text-xs md:text-sm text-slate-200">${optText}</span>
@@ -1807,7 +1264,7 @@ function renderTask1MC2(studentIdx, lang) {
                     ${isEn ? 'Task 1 • Macroeconomic Theory (20 pts)' : 'Задание 1 • Теоретический блок (20 баллов)'}
                 </span>
                 <span class="text-xs font-mono text-slate-400">
-                    ${isEn ? '6 personalized questions × 3.33 pts = 20 pts' : '6 персональных вопросов × 3.33 балла = 20 баллов'}
+                    ${isEn ? '6 unique questions × 3.33 pts = 20 pts' : '6 уникальных вопросов × 3.33 балла = 20 баллов'}
                 </span>
             </div>
             <div class="space-y-4">
