@@ -1,13 +1,14 @@
 /* ==========================================
+   task5_mc2.js
    MIDTERM CONTROL 2 • TASK 5: LABOR MARKET, POPULATION CLASSIFICATION & UNEMPLOYMENT RATE
-   AlmaU SDTE 2026 • Principles of Economics
-   21 Students • Personalized Population Groups + Interactive Stacked Bar & Unemployment Input
+   AlmaU SDTE 2026 • Economics (Software Engineering)
+   Personalized Population Groups + Interactive Stacked Bar (Large Summary Figures) & Unemployment Input
    Bilingual (EN/RU) • Auto-Grader
    ========================================== */
 
 const mc2Task5State = {};
 
-// Генератор персональных данных по 9 группам населения (в млн чел.) для каждого из 21 студента
+// Генератор персональных данных по 9 группам населения (в млн чел.) для каждого студента
 function getStudentLaborDataMC2(studentIdx) {
     // 1. Занятые (E): владельцы бизнеса / самозанятые + работающие по найму
     const selfEmployed = Number((14.0 + ((studentIdx % 7) * 0.8)).toFixed(1));       // 14.0 .. 18.8 M
@@ -295,21 +296,21 @@ function renderTask5MC2(studentIdx, lang) {
                                         </span>
                                         <div class="text-2xl font-black text-blue-950">${d.trueTotalPop.toFixed(1)} ${unit}</div>
                                     </div>
-                                    <div class="text-[11px] space-y-1 pt-2 border-t border-slate-200">
-                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> E: <strong id="t5-leg-e">0.0</strong></div>
-                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> U: <strong id="t5-leg-u">0.0</strong></div>
-                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> NILF: <strong id="t5-leg-nilf">0.0</strong></div>
-                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#4a2c2a] inline-block"></span> OUT: <strong id="t5-leg-out">0.0</strong></div>
+                                    <div class="text-xs md:text-sm space-y-1.5 pt-2 border-t border-slate-200">
+                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> E: <strong id="t5-leg-e" class="font-black">0.0</strong></div>
+                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> U: <strong id="t5-leg-u" class="font-black">0.0</strong></div>
+                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> NILF: <strong id="t5-leg-nilf" class="font-black">0.0</strong></div>
+                                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#4a2c2a] inline-block"></span> OUT: <strong id="t5-leg-out" class="font-black">0.0</strong></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Live Group Sums (L = E + U) -->
-                        <div class="p-3 bg-slate-100 rounded-lg border border-slate-300 font-mono text-xs text-slate-700 flex flex-wrap justify-between items-center gap-2">
-                            <span>E = <strong id="t5-sum-e" class="text-emerald-700">0.0</strong> ${unit}</span>
-                            <span>U = <strong id="t5-sum-u" class="text-rose-700">0.0</strong> ${unit}</span>
-                            <span>L = E + U = <strong id="t5-sum-l" class="text-slate-950">0.0</strong> ${unit}</span>
+                        <!-- Live Group Sums (L = E + U) — увеличенный читаемый шрифт -->
+                        <div class="p-3.5 bg-slate-100 rounded-xl border border-slate-300 font-mono text-sm md:text-base font-bold text-slate-800 flex flex-wrap justify-between items-center gap-3">
+                            <span>E = <strong id="t5-sum-e" class="text-lg md:text-xl font-black text-emerald-700">0.0</strong> ${unit}</span>
+                            <span>U = <strong id="t5-sum-u" class="text-lg md:text-xl font-black text-rose-700">0.0</strong> ${unit}</span>
+                            <span>L = E + U = <strong id="t5-sum-l" class="text-lg md:text-xl font-black text-slate-950">0.0</strong> ${unit}</span>
                         </div>
                     </div>
 
