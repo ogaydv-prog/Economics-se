@@ -54,7 +54,7 @@
 
                 <div id="timer-box" class="px-4 py-2 rounded-xl bg-slate-900 border-2 border-cyan-500/40 shadow-inner flex items-center gap-2">
                     <span class="text-base sm:text-lg leading-none">⏱</span>
-                    <span id="exam-timer" class="font-mono text-lg sm:text-2xl font-black tracking-wider text-cyan-400">75:00</span>
+                    <span id="exam-timer" class="font-mono text-lg sm:text-2xl font-black tracking-wider text-cyan-400">60:00</span>
                 </div>
 
                 <div class="flex rounded-xl overflow-hidden border border-slate-700 text-xs font-bold">
@@ -72,7 +72,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                 <div class="md:col-span-6">
                     <label id="lbl-select-student" for="student-select" class="text-xs font-bold uppercase tracking-wider text-cyan-400 block mb-1.5">
-                        1. Выберите ФИО студента (персональный вариант №1–9):
+1. Выберите ФИО студента (персональный вариант №1–9):
                     </label>
                     <select id="student-select" onchange="onStudentSelectPreviewMC2(this.value)" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm font-semibold text-white outline-none">
                         <option value="-1">-- Выберите из списка / Select Student --</option>
@@ -93,7 +93,7 @@
             <div id="auth-lock-banner" class="bg-slate-950/90 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div class="flex-1">
                     <label id="lbl-exam-pass" for="exam-pass-input" class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1.5">
-                        2. Введите код доступа (пароль), выданный преподавателем в аудитории:
+2. Введите код доступа (пароль), выданный преподавателем в аудитории:
                     </label>
                     <input type="text" id="exam-pass-input" autocomplete="new-password" data-lpignore="true"
                            style="-webkit-text-security: disc;"
@@ -269,7 +269,7 @@
     <script>
         let currentStudentIdx = -1;
         let currentLang = 'ru';
-        let timerSeconds = 75 * 60;
+        let timerSeconds = 60 * 60;
         let timerInterval = null;
         let examUnlockedAt = 0;
 
