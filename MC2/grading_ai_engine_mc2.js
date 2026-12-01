@@ -1,10 +1,10 @@
 /* ==========================================
    grading_ai_engine_mc2.js
-   Midterm Control 2 • Server-Side Password Auth, Grading, Token Compiler & Google Sheets Sync
-   AlmaU SDTE 2026 • Principles of Economics (5 Tasks × 20 pts = 100 pts)
+   Midterm Control 2 • Server-Side Auth, Hardened Grading & Google Sheets Sync
+   AlmaU SDTE 2026 • Economics (Software Engineering)
    ========================================== */
 
-const GOOGLE_SHEET_WEBAPP_URL_MC2 = "https://script.google.com/macros/s/AKfycbwvKlJmY60YN4pUh6HiBHNFxOvWllcQsCbpyOAIwEweJAd7YuuBMJ1LWHLqu622uk65uQ/exec";
+const GOOGLE_SHEET_WEBAPP_URL_MC2 = "https://script.google.com/macros/s/AKfycbyCVYg9LM-tz02wOrb5Blvxo1dY10y-bwP5D27Zz5SXfWtlHJr9Bt-vt3bU9X3yIjDy/exec";
 let isExamAuthorizedMC2 = false;
 
 function resolveStudentNameMC2(idx, lang = 'ru') {
@@ -18,7 +18,7 @@ function resolveStudentNameMC2(idx, lang = 'ru') {
 }
 
 // ==========================================
-// 1. СЕРВЕРНАЯ ПРОВЕРКА ПАРОЛЯ ВХОДА В РК-2
+// 1. СЕРВЕРНАЯ ПРОВЕРКА ПАРОЛЯ И ПОЛУЧЕНИЕ УНИКАЛЬНОГО ВАРИАНТА
 // ==========================================
 async function checkExamPasswordMC2() {
     const idx = parseInt(document.getElementById('student-select').value, 10);
@@ -42,13 +42,18 @@ async function checkExamPasswordMC2() {
     }
 
     try {
-        const url = `${GOOGLE_SHEET_WEBAPP_URL_MC2}?pass=${encodeURIComponent(pass)}`;
+        const url = `${GOOGLE_SHEET_WEBAPP_URL_MC2}?pass=${encodeURIComponent(pass)}&studentIdx=${idx}`;
         const resp = await fetch(url, { method: 'GET', redirect: 'follow' });
         const data = await resp.json();
 
         if (data && data.authorized === true) {
             isExamAuthorizedMC2 = true;
             currentStudentIdx = idx;
+
+            if (data.assignment && typeof setServerQuestionAssignmentMC2 === 'function') {
+                setServerQuestionAssignmentMC2(idx, data.assignment);
+            }
+
             document.getElementById('auth-lock-banner').classList.add('hidden');
             document.getElementById('student-select').disabled = true;
             document.getElementById('active-variant-badge').innerText = `#${idx + 1} (${resolveStudentNameMC2(idx, currentLang)})`;
@@ -57,7 +62,7 @@ async function checkExamPasswordMC2() {
 
             renderAllTasksMC2();
             startTimerMC2();
-            notify(currentLang === 'en' ? "Access granted! Good luck!" : "Доступ разрешён! Удачи на экзамене!");
+            notify(currentLang === 'en' ? "Access granted! Good luck on Midterm Control 2!" : "Доступ разрешён! Удачи на рубежном контроле 2!");
         } else {
             notify(currentLang === 'en' ? "Invalid password! Access denied." : "Неверный пароль! Доступ запрещён.", true);
         }
@@ -79,7 +84,7 @@ async function verifyTeacherKeyMC2() {
     const input = document.getElementById('teacher-pass-input');
     const pass = input ? input.value.trim() : "";
     if (!pass) {
-        notify(currentLang === 'en' ? "Enter professor password!" : "Введите пароль!", true);
+        notify(currentLang === 'en' ? "Enter instructor password!" : "Введите пароль!", true);
         return;
     }
 
@@ -95,7 +100,7 @@ async function verifyTeacherKeyMC2() {
                 profPanel.classList.remove('hidden');
                 profPanel.scrollIntoView({ behavior: 'smooth' });
             }
-            notify(currentLang === 'en' ? "Professor panel unlocked!" : "Панель преподавателя разблокирована!");
+            notify(currentLang === 'en' ? "Instructor panel unlocked!" : "Панель преподавателя разблокирована!");
         } else {
             notify(currentLang === 'en' ? "Invalid password!" : "Неверный пароль!", true);
         }
@@ -117,19 +122,26 @@ function evaluateAllTasksMC2(studentIdx) {
         details: {}
     };
 
-    // --- ЗАДАНИЕ 1: ТЕОРЕТИЧЕСКИЕ ВОПРОСЫ (6 вопросов = 20 баллов MAX) ---
+    // --- ЗАДАНИЕ 1: ТЕОРИЯ ---
     let t1Correct = 0;
     const t1Answers = {};
-    document.querySelectorAll('#task1-container input[type="radio"]:checked').forEach(input => {
-        t1Answers[input.name] = input.value;
-        if (input.dataset.ans && input.value === input.dataset.ans) {
-            t1Correct++;
+    const expectedQs = (typeof getStudentQuestionsMC2 === 'function') ? getStudentQuestionsMC2(studentIdx) : [];
+
+    expectedQs.forEach((qObj, idx) => {
+        const qName = `p1-q${idx + 1}`;
+        const checkedInput = document.querySelector(`#task1-container input[name="${qName}"]:checked`);
+        if (checkedInput) {
+            t1Answers[qName] = checkedInput.value;
+            if (checkedInput.value === qObj.ans) {
+                t1Correct++;
+            }
         }
     });
+
     breakdown.t1 = Number(((t1Correct / 6) * 20).toFixed(2));
     breakdown.details.t1 = { correct: t1Correct, total: 6, answers: t1Answers };
 
-    // --- ЗАДАНИЕ 2: ВВП (GDP) — 20 баллов MAX ---
+    // --- ЗАДАНИЕ 2: ВВП (GDP) ---
     let t2Score = 0;
     let t2Details = {};
     if (typeof gradeTask2MC2 === 'function') {
@@ -140,7 +152,7 @@ function evaluateAllTasksMC2(studentIdx) {
     breakdown.t2 = Number(t2Score.toFixed(2));
     breakdown.details.t2 = t2Details;
 
-    // --- ЗАДАНИЕ 3: КЕЙНСИАНСКИЙ КРЕСТ — 20 баллов MAX ---
+    // --- ЗАДАНИЕ 3: КЕЙНСИАНСКИЙ КРЕСТ ---
     let t3Score = 0;
     let t3Details = {};
     if (typeof gradeTask3MC2 === 'function') {
@@ -151,7 +163,7 @@ function evaluateAllTasksMC2(studentIdx) {
     breakdown.t3 = Number(t3Score.toFixed(2));
     breakdown.details.t3 = t3Details;
 
-    // --- ЗАДАНИЕ 4: КОЛИЧЕСТВЕННАЯ ТЕОРИЯ ДЕНЕГ (MV = PY) — 20 баллов MAX ---
+    // --- ЗАДАНИЕ 4: КОЛИЧЕСТВЕННАЯ ТЕОРИЯ ДЕНЕГ (MV = PY) ---
     let t4Score = 0;
     let t4Details = {};
     if (typeof gradeTask4MC2 === 'function') {
@@ -162,7 +174,7 @@ function evaluateAllTasksMC2(studentIdx) {
     breakdown.t4 = Number(t4Score.toFixed(2));
     breakdown.details.t4 = t4Details;
 
-    // --- ЗАДАНИЕ 5: БЕЗРАБОТИЦА И СОСТАВ НАСЕЛЕНИЯ — 20 баллов MAX ---
+    // --- ЗАДАНИЕ 5: БЕЗРАБОТИЦА ---
     let t5Score = 0;
     let t5Details = {};
     if (typeof gradeTask5MC2 === 'function') {
@@ -193,11 +205,14 @@ function compileFinalTokenMC2() {
     const studentNameDisplay = resolveStudentNameMC2(currentStudentIdx, currentLang);
 
     const payload = {
-        exam: "MC2_PE_2026",
+        exam: "MC2_SE_2026",
         studentIdx: currentStudentIdx,
         studentName: studentNameRu,
         variant: currentStudentIdx + 1,
         timestamp: new Date().toLocaleString(),
+        status: typeof antiCheatStrikes !== 'undefined' && antiCheatStrikes > 0
+            ? `SUBMITTED (${antiCheatStrikes} strikes)`
+            : "SUBMITTED (CLEAN)",
         scores: {
             t1: res.t1,
             t2: res.t2,
@@ -210,7 +225,7 @@ function compileFinalTokenMC2() {
     };
 
     const jsonStr = JSON.stringify(payload);
-    const internalToken = "MC2PE2026-" + btoa(encodeURIComponent(jsonStr));
+    const internalToken = "MC2SE2026-" + btoa(encodeURIComponent(jsonStr));
 
     const pStudent = document.getElementById('p-student');
     const pVariant = document.getElementById('p-variant');
@@ -234,7 +249,7 @@ function compileFinalTokenMC2() {
 }
 
 function sendDirectToGoogleSheetMC2(payload, token) {
-    if (!GOOGLE_SHEET_WEBAPP_URL_MC2) {
+    if (!GOOGLE_SHEET_WEBAPP_URL_MC2 || GOOGLE_SHEET_WEBAPP_URL_MC2.startsWith("ВСТАВЬТЕ")) {
         notify(currentLang === 'en' ? "Session completed!" : "Работа завершена!");
         return;
     }
@@ -253,14 +268,35 @@ function sendDirectToGoogleSheetMC2(payload, token) {
             t3: payload.scores.t3,
             t4: payload.scores.t4,
             t5: payload.scores.t5,
+            status: payload.status,
             detailsJSON: JSON.stringify(payload.details),
             rawToken: token
         })
     }).then(() => {
-        notify(currentLang === 'en' ? "Exam recorded in Professor's Gradebook!" : "Работа успешно записана в журнал!");
+        notify(currentLang === 'en' ? "Midterm Control 2 recorded in Instructor Gradebook!" : "Работа успешно записана в журнал!");
     }).catch(err => {
         console.error("Sync Error:", err);
     });
+}
+
+// Автоматическая запись в Google Таблицу при 3 нарушениях античита
+function reportViolationLockToSheetMC2(studentName, variant, reason) {
+    if (!GOOGLE_SHEET_WEBAPP_URL_MC2 || GOOGLE_SHEET_WEBAPP_URL_MC2.startsWith("ВСТАВЬТЕ")) return;
+    fetch(GOOGLE_SHEET_WEBAPP_URL_MC2, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            timestamp: new Date().toLocaleString(),
+            studentName: studentName,
+            variant: variant,
+            score: 0,
+            t1: 0, t2: 0, t3: 0, t4: 0, t5: 0,
+            status: `LOCKED_3_STRIKES (${reason})`,
+            detailsJSON: "{}",
+            rawToken: "LOCKED"
+        })
+    }).catch(() => {});
 }
 
 // ==========================================
@@ -268,13 +304,13 @@ function sendDirectToGoogleSheetMC2(payload, token) {
 // ==========================================
 function decryptAndScoreTokenMC2() {
     const rawToken = document.getElementById('prof-token-input').value.trim();
-    if (!rawToken.startsWith("MC2PE2026-")) {
-        notify(currentLang === 'en' ? "Invalid MC2 token format!" : "Неверный формат токена РК-2!", true);
+    if (!rawToken.startsWith("MC2SE2026-")) {
+        notify(currentLang === 'en' ? "Invalid MC2 SE token format!" : "Неверный формат токена РК-2 (SE)!", true);
         return;
     }
 
     try {
-        const base64Data = rawToken.replace("MC2PE2026-", "");
+        const base64Data = rawToken.replace("MC2SE2026-", "");
         const jsonStr = decodeURIComponent(atob(base64Data));
         const data = JSON.parse(jsonStr);
 
