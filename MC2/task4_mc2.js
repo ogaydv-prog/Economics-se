@@ -2,7 +2,7 @@
    task4_mc2.js
    MIDTERM CONTROL 2 • TASK 4: QUANTITY THEORY OF MONEY & AD CURVE (FISHER)
    AlmaU SDTE 2026 • Principles of Economics
-   21 Students • Personalized Parameters + Interactive AD Hyperbola & Y Sliders
+   9 Students • Clean Integer Scenarios + Left-Aligned Sliders (Step 5) + Full Graph (No Top-Right Answer Badge)
    Bilingual (EN/RU) • Individual Input Boxes for (a), (b), (c), (d) & Auto-Grader
    ========================================== */
 
@@ -61,42 +61,40 @@ function ensureTask4RadioDialStyles() {
     document.head.appendChild(style);
 }
 
-// Генератор персональных параметров уравнения обмена MV = PY для каждого из 21 студента
+// 9 круглых, точных и непересекающихся вариантов для группы SE (все M и Y строго кратны 5!)
 function getStudentQTMDataMC2(studentIdx) {
-    const M0 = 400 + ((studentIdx % 7) * 50);
-    const V = 14 + (Math.floor(studentIdx / 3) * 2);
+    const idx = ((studentIdx % 9) + 9) % 9;
 
-    const p0Options = [1.5, 2.0, 2.5];
-    const P0 = p0Options[studentIdx % 3];
+    const presets = [
+        { M0: 500, nomGDP0: 10000, Y0: 5000, gY: 10, piTarget: 10 }, // P0 = 2.0, V = 20, Y1 = 5500
+        { M0: 600, nomGDP0: 12000, Y0: 6000, gY: 5,  piTarget: 12 }, // P0 = 2.0, V = 20, Y1 = 6300
+        { M0: 700, nomGDP0: 14000, Y0: 7000, gY: 10, piTarget: 15 }, // P0 = 2.0, V = 20, Y1 = 7700
+        { M0: 500, nomGDP0: 10000, Y0: 4000, gY: 5,  piTarget: 10 }, // P0 = 2.5, V = 20, Y1 = 4200
+        { M0: 750, nomGDP0: 15000, Y0: 6000, gY: 10, piTarget: 12 }, // P0 = 2.5, V = 20, Y1 = 6600
+        { M0: 400, nomGDP0: 8000,  Y0: 4000, gY: 15, piTarget: 10 }, // P0 = 2.0, V = 20, Y1 = 4600
+        { M0: 800, nomGDP0: 16000, Y0: 8000, gY: 5,  piTarget: 15 }, // P0 = 2.0, V = 20, Y1 = 8400
+        { M0: 500, nomGDP0: 12000, Y0: 6000, gY: 10, piTarget: 18 }, // P0 = 2.0, V = 24, Y1 = 6600
+        { M0: 600, nomGDP0: 15000, Y0: 5000, gY: 12, piTarget: 10 }  // P0 = 3.0, V = 25, Y1 = 5600
+    ];
 
-    let cleanM0 = M0;
-    if (P0 === 1.5 && (cleanM0 * V) % 3 !== 0) {
-        cleanM0 = 450 + ((studentIdx % 3) * 150);
-    }
-    const cleanNomGDP0 = cleanM0 * V;
-    const Y0 = Number((cleanNomGDP0 / P0).toFixed(2));
-
-    const growthOptions = [4, 5, 6, 8, 10];
-    const gY = growthOptions[studentIdx % growthOptions.length];
-
-    const inflationOptions = [5, 10];
-    const piTarget = inflationOptions[(studentIdx + 1) % inflationOptions.length];
-
-    const Y1 = Number((Y0 * (1 + gY / 100)).toFixed(2));
-    const nomGDP1_constM = cleanNomGDP0;
-    const P1_constM = Number((cleanNomGDP0 / Y1).toFixed(4));
-    const M_stable = Number((cleanM0 * (1 + gY / 100)).toFixed(2));
-    const P_target = Number((P0 * (1 + piTarget / 100)).toFixed(4));
-    const M_target = Number((M_stable * (1 + piTarget / 100)).toFixed(2));
+    const p = presets[idx];
+    const P0 = Number((p.nomGDP0 / p.Y0).toFixed(2));
+    const V = Number((p.nomGDP0 / p.M0).toFixed(2));
+    const Y1 = Number((p.Y0 * (1 + p.gY / 100)).toFixed(2));
+    const nomGDP1_constM = p.nomGDP0;
+    const P1_constM = Number((p.nomGDP0 / Y1).toFixed(4));
+    const M_stable = Number((p.M0 * (1 + p.gY / 100)).toFixed(2));
+    const P_target = Number((P0 * (1 + p.piTarget / 100)).toFixed(4));
+    const M_target = Number((M_stable * (1 + p.piTarget / 100)).toFixed(2));
 
     return {
-        M0: cleanM0,
+        M0: p.M0,
         V,
-        nomGDP0: cleanNomGDP0,
+        nomGDP0: p.nomGDP0,
         P0,
-        Y0,
-        gY,
-        piTarget,
+        Y0: p.Y0,
+        gY: p.gY,
+        piTarget: p.piTarget,
         Y1,
         nomGDP1_constM,
         P1_constM,
@@ -120,13 +118,15 @@ function renderTask4MC2(studentIdx, lang) {
     const isEn = lang === 'en';
     const unit = isEn ? 'B' : 'млрд';
 
-    const initM = snapToStep5(d.M0, 200, 1200);
-    const initY = snapToStep5(d.Y0, 2000, 10000);
+    const MIN_M = 200;
+    const MAX_M = 1500;
+    const MIN_Y = 2000;
+    const MAX_Y = 10000;
 
     if (!mc2Task4State[studentIdx]) {
         mc2Task4State[studentIdx] = {
-            sliderM: initM,
-            sliderY: initY,
+            sliderM: MIN_M,
+            sliderY: MIN_Y,
             ansP0: '',
             ansV: '',
             ansNomGDPText: '',
@@ -135,8 +135,8 @@ function renderTask4MC2(studentIdx, lang) {
             ansMTarget: ''
         };
     } else {
-        mc2Task4State[studentIdx].sliderM = snapToStep5(mc2Task4State[studentIdx].sliderM, 200, 1200);
-        mc2Task4State[studentIdx].sliderY = snapToStep5(mc2Task4State[studentIdx].sliderY, 2000, 10000);
+        mc2Task4State[studentIdx].sliderM = snapToStep5(mc2Task4State[studentIdx].sliderM, MIN_M, MAX_M);
+        mc2Task4State[studentIdx].sliderY = snapToStep5(mc2Task4State[studentIdx].sliderY, MIN_Y, MAX_Y);
     }
     const st = mc2Task4State[studentIdx];
 
@@ -197,7 +197,7 @@ function renderTask4MC2(studentIdx, lang) {
                                 ${isEn ? 'AD Curve & Real Output Sliders (Step 5)' : 'Шкалы кривой AD и выпуска Y (шаг 5)'}
                             </span>
                             <button type="button" onclick="resetTask4Sliders()" class="text-xs text-slate-400 hover:text-rose-400 underline">
-                                ${isEn ? 'Reset to Base Year' : 'Вернуть к базовому году'}
+                                ${isEn ? 'Reset to Start' : 'Сбросить в начало'}
                             </button>
                         </div>
 
@@ -207,16 +207,16 @@ function renderTask4MC2(studentIdx, lang) {
                                 <span class="text-slate-300">${isEn ? 'Money Supply M (shifts AD curve):' : 'Денежная масса M (сдвиг кривой AD):'}</span>
                                 <span id="t4-val-m" class="font-mono font-bold text-cyan-400">$${st.sliderM} ${unit}</span>
                             </div>
-                            <input type="range" id="t4-slide-m" min="200" max="1200" step="5" value="${st.sliderM}" oninput="updateTask4Chart()" class="t4-radio-slider t4-slider-cyan">
+                            <input type="range" id="t4-slide-m" min="${MIN_M}" max="${MAX_M}" step="5" value="${st.sliderM}" oninput="updateTask4Chart()" class="t4-radio-slider t4-slider-cyan">
                         </div>
 
                         <!-- Slider 2: Real Output Y -->
                         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800 space-y-1.5">
                             <div class="flex justify-between text-xs font-semibold">
                                 <span class="text-slate-300">${isEn ? 'Real GDP Y (shifts vertical Y line):' : 'Реальный ВВП Y (сдвиг вертикали Y):'}</span>
-                                <span id="t4-val-y" class="font-mono font-bold text-emerald-400">$${st.sliderY} ${unit}</span>
+                                <span id="t4-val-y" class="font-mono font-bold text-emerald-400">$${st.sliderY.toLocaleString()} ${unit}</span>
                             </div>
-                            <input type="range" id="t4-slide-y" min="2000" max="10000" step="5" value="${st.sliderY}" oninput="updateTask4Chart()" class="t4-radio-slider t4-slider-emerald">
+                            <input type="range" id="t4-slide-y" min="${MIN_Y}" max="${MAX_Y}" step="5" value="${st.sliderY}" oninput="updateTask4Chart()" class="t4-radio-slider t4-slider-emerald">
                         </div>
                     </div>
 
@@ -300,15 +300,12 @@ function renderTask4MC2(studentIdx, lang) {
                     </div>
                 </div>
 
-                <!-- Right Column: Fisher AD Hyperbola & Real Output Graph (6 cols) -->
+                <!-- Right Column: Fisher AD Hyperbola & Real Output Graph (6 cols, без цифр на верхней плашке) -->
                 <div class="xl:col-span-6 flex flex-col items-center justify-center sticky top-24">
                     <div class="w-full bg-white rounded-2xl p-4 border border-slate-300 shadow-2xl">
                         <div class="flex justify-between items-center mb-2 px-1">
                             <span class="text-[11px] font-mono font-bold uppercase text-slate-600">
                                 ${isEn ? 'Aggregate Demand Curve: Y = (M × V) / P' : 'Кривая совокупного спроса: Y = (M × V) / P'}
-                            </span>
-                            <span id="t4-graph-badge" class="text-xs font-mono font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded">
-                                E (Y = ${st.sliderY}, P = ${d.P0.toFixed(2)})
                             </span>
                         </div>
                         <div class="w-full h-[460px] relative">
@@ -332,15 +329,12 @@ function saveTask4Field(field, val) {
 
 function resetTask4Sliders() {
     if (typeof currentStudentIdx === 'undefined' || currentStudentIdx === -1) return;
-    const d = getStudentQTMDataMC2(currentStudentIdx);
-    const resetM = snapToStep5(d.M0, 200, 1200);
-    const resetY = snapToStep5(d.Y0, 2000, 10000);
-    mc2Task4State[currentStudentIdx].sliderM = resetM;
-    mc2Task4State[currentStudentIdx].sliderY = resetY;
+    mc2Task4State[currentStudentIdx].sliderM = 200;
+    mc2Task4State[currentStudentIdx].sliderY = 2000;
     const mEl = document.getElementById('t4-slide-m');
     const yEl = document.getElementById('t4-slide-y');
-    if (mEl) mEl.value = resetM;
-    if (yEl) yEl.value = resetY;
+    if (mEl) mEl.value = 200;
+    if (yEl) yEl.value = 2000;
     updateTask4Chart();
 }
 
@@ -410,7 +404,7 @@ function updateTask4Chart() {
 
     const rawM = parseFloat(document.getElementById('t4-slide-m').value);
     const rawY = parseFloat(document.getElementById('t4-slide-y').value);
-    const curM = snapToStep5(rawM, 200, 1200);
+    const curM = snapToStep5(rawM, 200, 1500);
     const curY = snapToStep5(rawY, 2000, 10000);
 
     document.getElementById('t4-slide-m').value = curM;
@@ -426,8 +420,6 @@ function updateTask4Chart() {
     const basePY = d.M0 * V;
     const curPY = curM * V;
     const curP = curPY / curY;
-
-    document.getElementById('t4-graph-badge').innerText = `E (Y = ${curY}, P = ${curP.toFixed(2)})`;
 
     const maxAxisX = Math.max(10000, Math.ceil((curY * 1.25) / 1000) * 1000);
     const maxAxisY = Math.max(4.0, Math.ceil((curP * 1.3) * 2) / 2);
