@@ -1,23 +1,25 @@
 /* ==========================================
    task3_mc2.js
    MIDTERM CONTROL 2 • TASK 3: KEYNESIAN CROSS & AGGREGATE EXPENDITURES
-   AlmaU SDTE 2026 • Principles of Economics
-   21 Students • Personalized Masked Conditions + Sliders + Dual Axis Projections
+   AlmaU SDTE 2026 • Economics (Software Engineering)
+   9 Students • Personalized MPS (38, 36, 34, 32, 28, 26, 24, 22, 20 cents) + Dual Axis Projections
    Bilingual (EN/RU) • Interactive Keynesian Cross Canvas & Auto-Grader
    ========================================== */
 
 let mc2KeynesianChart = null;
 const mc2Task3State = {};
 
-// Генератор персональных параметров Кейнсианского креста для каждого из 21 студента
+// Генератор персональных параметров Кейнсианского креста для 9 студентов SE
 function getStudentKeynesDataMC2(studentIdx) {
-    const s = studentIdx + 1;
+    const idx = ((studentIdx % 9) + 9) % 9;
+    const s = idx + 1;
 
-    // 1. MPC и MPS: 21 уникальное значение от 0.50 до 0.90 (с шагом 0.02)
-    const mpc = Number((0.50 + studentIdx * 0.02).toFixed(2));
-    const mps = Number((1 - mpc).toFixed(2));
-    const mpsCents = Math.round(mps * 100);
-    const multiplier = 1 / (1 - mpc);
+    // 1. 9 уникальных значений нормы сбережений (в центах): 38, 36, 34, 32, 28, 26, 24, 22, 20
+    const mpsCentsList = [38, 36, 34, 32, 28, 26, 24, 22, 20];
+    const mpsCents = mpsCentsList[idx];
+    const mps = Number((mpsCents / 100).toFixed(2));
+    const mpc = Number((1 - mps).toFixed(2));
+    const multiplier = 1 / mps;
 
     // 2. Потребление: C = a + MPC * (Y - T)
     const a = 200 + ((s * 25) % 250);             // Автономное потребление a (шаг 5)
@@ -35,7 +37,7 @@ function getStudentKeynesDataMC2(studentIdx) {
 
     // 5. Чистый экспорт: NX = Exports - Imports
     const exportsVal = 200 + ((s * 30) % 250);    // Экспорт X (шаг 5)
-    const importsVal = (studentIdx % 2 === 0)
+    const importsVal = (idx % 2 === 0)
         ? exportsVal - (40 + ((s * 10) % 80))     // NX > 0 (шаг 5)
         : exportsVal + (40 + ((s * 10) % 80));    // NX < 0 (шаг 5)
     const netExports = exportsVal - importsVal;   // Чистый экспорт NX (шаг 5)
@@ -177,7 +179,7 @@ function renderTask3MC2(studentIdx, lang) {
 
     if (!mc2Task3State[studentIdx]) {
         mc2Task3State[studentIdx] = {
-            mpc: 0.50,
+            mpc: 0.00,
             a: 0,
             t: 0,
             i: 0,
@@ -211,7 +213,7 @@ function renderTask3MC2(studentIdx, lang) {
                 </li>
             </ul>
             <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3 text-xs text-slate-400">
-                <strong>Instructions:</strong> Determine the model parameters (<code class="text-sky-300">MPC, a, T, I, G, NX</code>) from the scenario above, set them with the sliders below (step = 5), and plot the Aggregate Expenditure curve <code class="text-emerald-300">Y_ad = a + MPC(Y − T) + I + G + NX</code>. Read the identical projection values shown on both the horizontal (<code class="text-emerald-300">Y</code>) and vertical (<code class="text-emerald-300">Y_ad</code>) axes at the intersection point and enter the equilibrium output <code class="text-amber-300">Y*</code> below.
+                <strong>Instructions:</strong> Determine the model parameters (<code class="text-sky-300">MPC, a, T, I, G, NX</code>) from the scenario above, set them with the sliders below, and plot the Aggregate Expenditure curve <code class="text-emerald-300">Y_ad = a + MPC(Y − T) + I + G + NX</code>. Read the projection value displayed directly on the horizontal (<code class="text-emerald-300">Y</code>) and vertical (<code class="text-emerald-300">Y_ad</code>) axes at the intersection point and enter the equilibrium output <code class="text-amber-300">Y*</code> below.
             </div>
         </div>
     ` : `
@@ -232,7 +234,7 @@ function renderTask3MC2(studentIdx, lang) {
                 </li>
             </ul>
             <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3 text-xs text-slate-400">
-                <strong>Инструкция:</strong> Определите параметры модели (<code class="text-sky-300">MPC, a, T, I, G, NX</code>) из условия выше, выставьте их ползунками (шаг = 5) и постройте линию совокупных расходов <code class="text-emerald-300">Y_ad = a + MPC(Y − T) + I + G + NX</code>. В точке пересечения с линией 45° график автоматически отобразит одинаковые числа проекций на горизонтальной (<code class="text-emerald-300">Y</code>) и вертикальной (<code class="text-emerald-300">Y_ad</code>) осях — перепишите это значение равновесного выпуска <code class="text-amber-300">Y*</code> в итоговое поле ответа.
+                <strong>Инструкция:</strong> Определите параметры модели (<code class="text-sky-300">MPC, a, T, I, G, NX</code>) из условия выше, выставьте их ползунками и постройте линию совокупных расходов <code class="text-emerald-300">Y_ad = a + MPC(Y − T) + I + G + NX</code>. В точке пересечения с линией 45° график отобразит число проекции прямо на горизонтальной (<code class="text-emerald-300">Y</code>) и вертикальной (<code class="text-emerald-300">Y_ad</code>) осях — впишите это значение равновесного выпуска <code class="text-amber-300">Y*</code> в поле ответа ниже.
             </div>
         </div>
     `;
@@ -261,20 +263,20 @@ function renderTask3MC2(studentIdx, lang) {
                     <div class="card p-5 space-y-3.5">
                         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                             <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
-                                ${isEn ? 'Set Model Parameters (Step = 5)' : 'Выставьте параметры модели (шаг = 5)'}
+                                ${isEn ? 'Set Model Parameters' : 'Выставьте параметры модели'}
                             </span>
                             <button type="button" onclick="resetTask3Sliders()" class="text-xs text-slate-400 hover:text-rose-400 underline">
                                 ${isEn ? 'Reset' : 'Сбросить'}
                             </button>
                         </div>
 
-                        <!-- 1. MPC Slider -->
+                        <!-- 1. MPC Slider (0.00 to 1.00, default 0.00) -->
                         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800 space-y-1.5">
                             <div class="flex justify-between text-xs font-semibold">
                                 <span class="text-slate-300">${isEn ? '1. Marginal Propensity to Consume (MPC)' : '1. Предельная склонность к потреблению (MPC)'}</span>
                                 <span id="t3-val-mpc" class="font-mono font-bold text-sky-400">${st.mpc.toFixed(2)}</span>
                             </div>
-                            <input type="range" id="t3-slide-mpc" min="0.50" max="0.90" step="0.02" value="${st.mpc}" oninput="updateTask3Chart(true)" class="w-full accent-sky-500 cursor-pointer">
+                            <input type="range" id="t3-slide-mpc" min="0" max="1" step="0.01" value="${st.mpc}" oninput="updateTask3Chart(true)" class="w-full accent-sky-500 cursor-pointer">
                         </div>
 
                         <!-- 2. Autonomous Consumption (a) Slider -->
@@ -327,31 +329,14 @@ function renderTask3MC2(studentIdx, lang) {
                         </button>
                     </div>
 
-                    <!-- Projection Readout & Final Equilibrium Output Answer -->
-                    <div class="card p-5 border-t-2 border-emerald-500 space-y-3">
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-center">
-                                <span class="text-[10px] uppercase font-mono text-slate-400 block">
-                                    ${isEn ? 'Horizontal Axis (Y)' : 'Горизонталь (Y)'}
-                                </span>
-                                <span id="t3-proj-x" class="font-mono font-black text-base text-emerald-400">—</span>
-                            </div>
-                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-center">
-                                <span class="text-[10px] uppercase font-mono text-slate-400 block">
-                                    ${isEn ? 'Vertical Axis (Y_ad)' : 'Вертикаль (Y_ad)'}
-                                </span>
-                                <span id="t3-proj-y" class="font-mono font-black text-base text-emerald-400">—</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label for="t3-final-ystar" class="block text-xs font-bold uppercase tracking-wider text-amber-300">
-                                ${isEn ? 'Copy Equilibrium Output (Y*, $ B):' : 'Перепишите равновесный выпуск ВВП (Y*, $ млрд):'}
-                            </label>
-                            <input type="number" step="0.01" id="t3-final-ystar" value="${st.userYStar}" oninput="saveTask3YStar(this.value)"
-                                   placeholder="${isEn ? 'Enter value from chart projection...' : 'Введите число из проекции графика...'}"
-                                   class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-lg p-3 text-base font-mono font-bold text-white outline-none transition">
-                        </div>
+                    <!-- Final Equilibrium Output Answer Box (Projection read directly from chart axes) -->
+                    <div class="card p-5 border-t-2 border-emerald-500 space-y-2">
+                        <label for="t3-final-ystar" class="block text-xs font-bold uppercase tracking-wider text-amber-300">
+                            ${isEn ? 'Enter Equilibrium Output from Chart Projection (Y*, $ B):' : 'Введите равновесный выпуск ВВП с проекции на осях графика (Y*, $ млрд):'}
+                        </label>
+                        <input type="number" step="0.01" id="t3-final-ystar" value="${st.userYStar}" oninput="saveTask3YStar(this.value)"
+                               placeholder="${isEn ? 'Read value on Y / Y_ad axes...' : 'Считайте число с осей Y / Y_ad...'}"
+                               class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-lg p-3 text-base font-mono font-bold text-white outline-none transition">
                     </div>
                 </div>
 
@@ -380,7 +365,7 @@ function saveTask3YStar(val) {
 function resetTask3Sliders() {
     if (typeof currentStudentIdx === 'undefined' || currentStudentIdx === -1) return;
     mc2Task3State[currentStudentIdx] = {
-        mpc: 0.50,
+        mpc: 0.00,
         a: 0,
         t: 0,
         i: 0,
@@ -479,14 +464,12 @@ function updateTask3Chart(drawAE = true) {
     document.getElementById('t3-val-nx').innerText = `$${nx} ${unit}`;
 
     const intercept = a - mpc * t + i + g + nx;
-    const multiplier = 1 / (1 - mpc);
+    const denom = Math.max(0.01, 1 - mpc);
+    const multiplier = 1 / denom;
     const yEq = Number((intercept * multiplier).toFixed(2));
 
-    const projXEl = document.getElementById('t3-proj-x');
-    const projYEl = document.getElementById('t3-proj-y');
-
     let targetMax = 5000;
-    if (drawAE && yEq > 0) {
+    if (drawAE && yEq > 0 && mpc < 1) {
         targetMax = Math.max(2500, yEq * 1.35);
     }
     const rawStep = targetMax / 5;
@@ -522,12 +505,7 @@ function updateTask3Chart(drawAE = true) {
             pointRadius: 0
         });
 
-        if (yEq > 0 && yEq <= axisMax) {
-            projXEl.innerText = `$${yEq} ${unit}`;
-            projYEl.innerText = `$${yEq} ${unit}`;
-            projXEl.className = 'font-mono font-black text-base text-emerald-400';
-            projYEl.className = 'font-mono font-black text-base text-emerald-400';
-
+        if (mpc < 1 && yEq > 0 && yEq <= axisMax) {
             datasets.push({
                 label: isEn ? 'Projection to Y' : 'Проекция на ось Y',
                 data: [{ x: yEq, y: 0 }, { x: yEq, y: yEq }],
@@ -553,17 +531,7 @@ function updateTask3Chart(drawAE = true) {
                 pointRadius: 7,
                 isEquilibriumPoint: true
             });
-        } else {
-            projXEl.innerText = '—';
-            projYEl.innerText = '—';
-            projXEl.className = 'font-mono font-bold text-xs text-rose-400';
-            projYEl.className = 'font-mono font-bold text-xs text-rose-400';
         }
-    } else {
-        projXEl.innerText = '—';
-        projYEl.innerText = '—';
-        projXEl.className = 'font-mono font-black text-base text-slate-400';
-        projYEl.className = 'font-mono font-black text-base text-slate-400';
     }
 
     mc2KeynesianChart.data.datasets = datasets;
